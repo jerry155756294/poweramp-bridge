@@ -7,6 +7,8 @@ on:
       - main
       - "codex/**"
       - "feature/**"
+    tags:
+      - "v*"
   pull_request:
 
 jobs:
@@ -104,3 +106,33 @@ jobs:
           name: poweramp-bridge-pr-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+  publish-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download signed release APK
+        uses: actions/download-artifact@v4
+        with:
+          name: poweramp-bridge-release-apk
+          path: release
+
+      - name: Download signed release AAB
+        uses: actions/download-artifact@v4
+        with:
+          name: poweramp-bridge-release-aab
+          path: release
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Poweramp Bridge ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            release/app-release.apk
+            release/app-release.aab
