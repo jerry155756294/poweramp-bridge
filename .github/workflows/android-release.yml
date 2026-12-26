@@ -7,6 +7,9 @@ on:
         description: Release version
         required: true
         default: 1.0.1
+  push:
+    tags:
+      - "v*"
 
 permissions:
   contents: write
@@ -14,8 +17,6 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    env:
-      RELEASE_VERSION: ${{ inputs.version || '1.0.1' }}
 
     steps:
       - name: Checkout
@@ -35,6 +36,18 @@ jobs:
 
       - name: Install Android 36 SDK
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Determine release version
+        id: release_version
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            version="${GITHUB_REF_NAME#v}"
+          else
+            version="${{ inputs.version }}"
+          fi
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Restore release keystore
         env:
@@ -59,7 +72,7 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon assembleRelease bundleRelease \
             -PappVersionCode=${{ github.run_number }} \
-            -PappVersionName=${{ env.RELEASE_VERSION }}
+            -PappVersionName=${{ steps.release_version.outputs.version }}
 
       - name: Verify release signing
         run: "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
@@ -81,8 +94,8 @@ jobs:
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ env.RELEASE_VERSION }}
-          name: Poweramp Bridge ${{ env.RELEASE_VERSION }}
+          tag_name: v${{ steps.release_version.outputs.version }}
+          name: Poweramp Bridge ${{ steps.release_version.outputs.version }}
           generate_release_notes: true
           files: |
             app/build/outputs/apk/release/app-release.apk
