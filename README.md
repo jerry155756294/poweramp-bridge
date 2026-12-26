@@ -20,9 +20,8 @@ The app reimplements and stays compatible with the [MusicBee Remote](https://git
 
 1. Download and install the signed APK from the [latest release](https://github.com/jerry155756294/poweramp-bridge/releases/latest)
 2. Install Poweramp on the receiver device
-3. Open Poweramp Bridge, switch to Connect, and start Bridge
-4. Enter the displayed IP address and TCP port in the MusicBee Remote controller
-5. Grant Poweramp data access when prompted and keep the foreground-service notification enabled
+3. Enter the displayed IP address and TCP port in the MusicBee Remote controller
+4. Grant Poweramp data access when prompted and keep the foreground-service notification enabled
 
 The receiver and sender must be able to reach each other over the same LAN or through a reachable network tunneling service. Screen-off operation may require unrestricted battery use, background activity, or auto-launch permissions on some devices.
 
