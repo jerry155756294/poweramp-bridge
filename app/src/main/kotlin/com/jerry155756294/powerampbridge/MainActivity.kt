@@ -53,7 +53,6 @@ import ui.feice.mochi.basic.MochiSwitch
 import ui.feice.mochi.basic.MochiTabItem
 import ui.feice.mochi.basic.MochiTextField
 import ui.feice.mochi.basic.Text as MochiText
-import ui.feice.mochi.icons.MochiLucideIcon
 import ui.feice.mochi.list.MochiListCard
 import ui.feice.mochi.list.MochiListRow
 import ui.feice.mochi.list.MochiListSection
@@ -105,12 +104,8 @@ private fun BridgeApp(
   val uiState by state.collectAsStateWithLifecycle()
   val settings by settingsRepository.settings.collectAsStateWithLifecycle(initialValue = BridgeSettings())
   val tabs = persistentListOf(
-    MochiTabItem(stringResource(R.string.tab_connect)) { tint ->
-      MochiLucideIcon("link", tint = tint)
-    },
-    MochiTabItem(stringResource(R.string.tab_diagnostics)) { tint ->
-      MochiLucideIcon("scan", tint = tint)
-    }
+    MochiTabItem(stringResource(R.string.tab_connect)) { },
+    MochiTabItem(stringResource(R.string.tab_diagnostics)) { }
   )
 
   MochiTabScaffold(
@@ -254,27 +249,32 @@ private fun ConnectTab(
 
 @Composable
 private fun DiagnosticsTab(uiState: BridgeUiState) {
+  val protocolTitle = stringResource(R.string.diagnostics_protocol_raw)
+  val commandsTitle = stringResource(R.string.diagnostics_commands)
+  val powerampTitle = stringResource(R.string.diagnostics_poweramp)
+  val noEvents = stringResource(R.string.no_events)
+
   MochiLazyLargeTitleScaffold(
     title = stringResource(R.string.tab_diagnostics),
     contentSpacing = 24.dp
   ) {
-    mochiListSection("protocol", header = stringResource(R.string.diagnostics_protocol_raw)) {
+    mochiListSection("protocol", header = protocolTitle) {
       if (uiState.recentProtocolEvents.isEmpty()) {
-        row { MochiText(stringResource(R.string.no_events)) }
+        row { MochiText(noEvents) }
       } else {
         rows(uiState.recentProtocolEvents) { entry -> EventRow(entry) }
       }
     }
-    mochiListSection("commands", header = stringResource(R.string.diagnostics_commands)) {
+    mochiListSection("commands", header = commandsTitle) {
       if (uiState.recentCommands.isEmpty()) {
-        row { MochiText(stringResource(R.string.no_events)) }
+        row { MochiText(noEvents) }
       } else {
         rows(uiState.recentCommands) { entry -> EventRow(entry) }
       }
     }
-    mochiListSection("poweramp", header = stringResource(R.string.diagnostics_poweramp)) {
+    mochiListSection("poweramp", header = powerampTitle) {
       if (uiState.recentPowerampEvents.isEmpty()) {
-        row { MochiText(stringResource(R.string.no_events)) }
+        row { MochiText(noEvents) }
       } else {
         rows(uiState.recentPowerampEvents) { entry -> EventRow(entry) }
       }
