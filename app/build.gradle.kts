@@ -66,7 +66,8 @@ android {
 
   buildTypes {
     release {
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      isShrinkResources = true
       if (releaseSigningConfigured) {
         signingConfig = signingConfigs.getByName("release")
       }
@@ -113,12 +114,9 @@ dependencies {
   implementation("androidx.compose.ui:ui")
   implementation("androidx.compose.ui:ui-tooling-preview")
   implementation("androidx.compose.material3:material3")
-  implementation("androidx.compose.material:material-icons-extended")
   implementation("io.github.feice11:mochi-compose:0.7.0")
   implementation("androidx.appcompat:appcompat:1.7.1")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
-  implementation("com.squareup.moshi:moshi:1.15.2")
-  implementation("com.squareup.okio:okio:3.17.0")
   implementation("com.jakewharton.timber:timber:5.0.1")
   implementation("org.eclipse.jdt:org.eclipse.jdt.annotation:2.3.100")
 
