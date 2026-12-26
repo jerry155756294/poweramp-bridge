@@ -1,7 +1,7 @@
 <resources>
   <string name="app_name">Poweramp Bridge</string>
   <string name="bridge_channel_name">Poweramp Bridge</string>
-  <string name="bridge_channel_description">TCP bridge from MBRC to Poweramp</string>
+  <string name="bridge_channel_description">TCP bridge from MusicBee Remote to Poweramp</string>
   <string name="bridge_notification_title">Poweramp Bridge is running</string>
   <string name="bridge_notification_stopped">Poweramp Bridge is stopped</string>
   <string name="notification_minimal_summary">Bridge service is running</string>
@@ -20,7 +20,7 @@
   <string name="notification_requests">Requests %1$d</string>
 
   <string name="tab_connect">Connect</string>
-  <string name="tab_connect_subtitle">The address your MBRC controller should use.</string>
+  <string name="tab_connect_subtitle">The address your MusicBee Remote controller should use.</string>
   <string name="tab_settings">Settings</string>
   <string name="tab_settings_subtitle">Startup, network and service preferences.</string>
   <string name="tab_diagnostics">Diagnostics</string>
@@ -29,23 +29,24 @@
   <string name="service_ready">Ready to accept connections</string>
   <string name="service_restarting">Restarting: closing the listener</string>
   <string name="service_stopped">Service is stopped</string>
-  <string name="connection_active">An MBRC controller is connected.</string>
-  <string name="connection_none">No MBRC controller is connected.</string>
+  <string name="connection_active">A MusicBee Remote controller is connected.</string>
+  <string name="connection_none">No MusicBee Remote controller is connected.</string>
   <string name="connection_address_title">Connect to this address</string>
   <string name="connection_no_address">No usable network address was found yet.</string>
-  <string name="connection_address_hint">Use this IP and TCP port in the MBRC controller.</string>
+  <string name="connection_address_hint">Use this IP in the MusicBee Remote controller.</string>
+  <string name="connection_port">TCP port %1$d</string>
   <string name="connection_other_address">Other address</string>
   <string name="connection_primary_address">Primary address</string>
   <string name="connection_other_addresses">Other addresses (%1$d)</string>
   <string name="connection_copy_address">Copy</string>
   <string name="connection_tailscale_title">Which network should I use?</string>
   <string name="connection_tailscale_hint">On the same Wi-Fi, use the phone LAN IP. With Tailscale, both devices must be signed in to the same tailnet; use the phone Tailscale IP.</string>
-  <string name="connection_scan_hint">The MBRC controller may also discover this bridge automatically.</string>
+  <string name="connection_scan_hint">The MusicBee Remote controller may also discover this bridge automatically.</string>
 
   <string name="settings_summary">Change how the bridge starts and stays available.</string>
   <string name="settings_network_title">Network</string>
   <string name="settings_port_label">TCP port</string>
-  <string name="settings_port_hint">Use the same port when connecting from MBRC.</string>
+  <string name="settings_port_hint">Use the same port when connecting from MusicBee Remote.</string>
   <string name="settings_service_title">Service</string>
   <string name="settings_auto_start">Start Bridge when this app opens</string>
   <string name="settings_start_on_boot">Start Bridge after device boot</string>
@@ -59,7 +60,7 @@
   <string name="settings_background_title">Background reliability</string>
   <string name="settings_background_restricted">Battery optimization is on</string>
   <string name="settings_background_unrestricted">Battery optimization is off</string>
-  <string name="settings_background_restricted_summary">To receive MBRC commands with the screen off, allow unrestricted battery use. On Realme, also enable background activity and auto-launch if those options appear.</string>
+  <string name="settings_background_restricted_summary">To receive MusicBee Remote commands with the screen off, allow unrestricted battery use. On Realme, also enable background activity and auto-launch if those options appear.</string>
   <string name="settings_background_unrestricted_summary">Bridge is excluded from Android battery optimization. The running service also holds CPU and Wi-Fi locks while it is active.</string>
   <string name="settings_allow_unrestricted">Allow unrestricted battery use</string>
   <string name="settings_open_app_battery">Open app battery settings</string>

@@ -1,7 +1,7 @@
 <resources>
   <string name="app_name">Poweramp Bridge</string>
   <string name="bridge_channel_name">Poweramp Bridge</string>
-  <string name="bridge_channel_description">让 MBRC 连接到 Poweramp 的 TCP 桥接服务</string>
+  <string name="bridge_channel_description">让 MusicBee Remote 连接到 Poweramp 的 TCP 桥接服务</string>
   <string name="bridge_notification_title">Poweramp Bridge 运行中</string>
   <string name="bridge_notification_stopped">Poweramp Bridge 已停止</string>
   <string name="notification_minimal_summary">Bridge 服务运行中</string>
@@ -19,7 +19,7 @@
   <string name="notification_broadcast_none">没有广播 Socket</string>
   <string name="notification_requests">请求 %1$d</string>
   <string name="tab_connect">连接</string>
-  <string name="tab_connect_subtitle">MBRC 主端应使用的连接地址。</string>
+  <string name="tab_connect_subtitle">MusicBee Remote 主端应使用的连接地址。</string>
   <string name="tab_settings">设置</string>
   <string name="tab_settings_subtitle">启动、网络和服务偏好设置。</string>
   <string name="tab_diagnostics">诊断</string>
@@ -27,19 +27,20 @@
   <string name="service_ready">已准备好接受连接</string>
   <string name="service_restarting">正在重新启动：关闭监听器</string>
   <string name="service_stopped">服务已停止</string>
-  <string name="connection_active">当前有 MBRC 主端连接。</string>
-  <string name="connection_none">当前没有 MBRC 主端连接。</string>
+  <string name="connection_active">当前有 MusicBee Remote 主端连接。</string>
+  <string name="connection_none">当前没有 MusicBee Remote 主端连接。</string>
   <string name="connection_address_title">连接到此地址</string>
   <string name="connection_no_address">暂时没有找到可用的网络地址。</string>
-  <string name="connection_address_hint">请在 MBRC 主端使用此 IP 和 TCP 端口。</string>
+  <string name="connection_address_hint">请在 MusicBee Remote 主端使用此 IP。</string>
+  <string name="connection_port">TCP 端口 %1$d</string>
   <string name="connection_other_address">其他地址</string>
   <string name="connection_tailscale_title">应该使用哪个网络？</string>
   <string name="connection_tailscale_hint">使用同一 Wi-Fi 时，请使用手机的局域网 IP。使用 Tailscale 时，两台设备必须登录同一个 tailnet，并使用手机的 Tailscale IP。</string>
-  <string name="connection_scan_hint">MBRC 主端也可能自动扫描找到此 Bridge。</string>
+  <string name="connection_scan_hint">MusicBee Remote 主端也可能自动扫描找到此 Bridge。</string>
   <string name="settings_summary">调整 Bridge 的启动方式和可用状态。</string>
   <string name="settings_network_title">网络</string>
   <string name="settings_port_label">TCP 端口</string>
-  <string name="settings_port_hint">从 MBRC 连接时请使用相同端口。</string>
+  <string name="settings_port_hint">从 MusicBee Remote 连接时请使用相同端口。</string>
   <string name="settings_service_title">服务</string>
   <string name="settings_auto_start">打开 app 时自动启动 Bridge</string>
   <string name="settings_start_on_boot">设备开机后自动启动 Bridge</string>

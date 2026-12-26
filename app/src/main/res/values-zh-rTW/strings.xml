@@ -1,7 +1,7 @@
 <resources>
   <string name="app_name">Poweramp Bridge</string>
   <string name="bridge_channel_name">Poweramp Bridge</string>
-  <string name="bridge_channel_description">讓 MBRC 連線到 Poweramp 的 TCP 橋接服務</string>
+  <string name="bridge_channel_description">讓 MusicBee Remote 連線到 Poweramp 的 TCP 橋接服務</string>
   <string name="bridge_notification_title">Poweramp Bridge 執行中</string>
   <string name="bridge_notification_stopped">Poweramp Bridge 已停止</string>
   <string name="notification_minimal_summary">Bridge 服務執行中</string>
@@ -19,7 +19,7 @@
   <string name="notification_broadcast_none">沒有廣播 Socket</string>
   <string name="notification_requests">請求 %1$d</string>
   <string name="tab_connect">連線</string>
-  <string name="tab_connect_subtitle">MBRC 主端應使用的連線位址。</string>
+  <string name="tab_connect_subtitle">MusicBee Remote 主端應使用的連線位址。</string>
   <string name="tab_settings">設定</string>
   <string name="tab_settings_subtitle">啟動、網路與服務偏好設定。</string>
   <string name="tab_diagnostics">診斷</string>
@@ -27,22 +27,23 @@
   <string name="service_ready">已準備好接受連線</string>
   <string name="service_restarting">正在重新啟動：關閉監聽器</string>
   <string name="service_stopped">服務已停止</string>
-  <string name="connection_active">目前有 MBRC 主端連線。</string>
-  <string name="connection_none">目前沒有 MBRC 主端連線。</string>
+  <string name="connection_active">目前有 MusicBee Remote 主端連線。</string>
+  <string name="connection_none">目前沒有 MusicBee Remote 主端連線。</string>
   <string name="connection_address_title">連線到這個位址</string>
   <string name="connection_no_address">目前尚未找到可用的網路位址。</string>
-  <string name="connection_address_hint">請在 MBRC 主端使用這個 IP 與 TCP 連接埠。</string>
+  <string name="connection_address_hint">請在 MusicBee Remote 主端使用這個 IP。</string>
+  <string name="connection_port">TCP 連接埠 %1$d</string>
   <string name="connection_other_address">其他位址</string>
   <string name="connection_primary_address">目前主要位址</string>
   <string name="connection_other_addresses">其他位址（%1$d）</string>
   <string name="connection_copy_address">複製</string>
   <string name="connection_tailscale_title">應該使用哪個網路？</string>
   <string name="connection_tailscale_hint">同一個 Wi-Fi 請使用手機的區網 IP。使用 Tailscale 時，兩台裝置必須登入同一個 tailnet，並使用手機的 Tailscale IP。</string>
-  <string name="connection_scan_hint">MBRC 主端也可能自動掃描找到這個 Bridge。</string>
+  <string name="connection_scan_hint">MusicBee Remote 主端也可能自動掃描找到這個 Bridge。</string>
   <string name="settings_summary">調整 Bridge 的啟動方式與可用狀態。</string>
   <string name="settings_network_title">網路</string>
   <string name="settings_port_label">TCP 連接埠</string>
-  <string name="settings_port_hint">從 MBRC 連線時請使用相同的連接埠。</string>
+  <string name="settings_port_hint">從 MusicBee Remote 連線時請使用相同的連接埠。</string>
   <string name="settings_service_title">服務</string>
   <string name="settings_auto_start">開啟 app 時自動啟動 Bridge</string>
   <string name="settings_start_on_boot">裝置開機後自動啟動 Bridge</string>

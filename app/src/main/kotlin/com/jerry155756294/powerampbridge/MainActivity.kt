@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.animation.core.animateFloatAsState
@@ -31,6 +32,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -56,6 +58,7 @@ import ui.feice.mochi.basic.MochiIconButton
 import ui.feice.mochi.basic.MochiSwitch
 import ui.feice.mochi.basic.MochiTabItem
 import ui.feice.mochi.basic.MochiTextField
+import ui.feice.mochi.basic.MochiTextFieldDefaults
 import ui.feice.mochi.basic.Text as MochiText
 import ui.feice.mochi.icons.MochiLucideIcon
 import ui.feice.mochi.list.MochiListCard
@@ -161,8 +164,9 @@ private fun ConnectTab(
   ) {
     item(key = "connection-address") {
       AddressCard(
-        address = address?.let { "$it:${if (running) uiState.listenPort else settings.port}" },
-        otherAddresses = uiState.localAddresses.drop(1).map { "$it:${settings.port}" },
+        address = address,
+        otherAddresses = uiState.localAddresses.drop(1),
+        port = if (running) uiState.listenPort else settings.port,
         expanded = addressesExpanded,
         onToggleExpanded = { addressesExpanded = !addressesExpanded }
       )
@@ -296,6 +300,7 @@ private fun DiagnosticsTab(uiState: BridgeUiState) {
 private fun AddressCard(
   address: String?,
   otherAddresses: List<String>,
+  port: Int,
   expanded: Boolean,
   onToggleExpanded: () -> Unit
 ) {
@@ -321,6 +326,11 @@ private fun AddressCard(
           )
           CopyButton(address)
         }
+        MochiText(
+          stringResource(R.string.connection_port, port),
+          modifier = Modifier.padding(top = 4.dp),
+          style = MochiTheme.textStyles.footnote
+        )
         MochiText(
           stringResource(R.string.connection_address_hint),
           modifier = Modifier.padding(top = 6.dp),
@@ -370,25 +380,36 @@ private fun ReadOnlyAddressField(address: String) {
       .padding(top = 8.dp),
     verticalAlignment = Alignment.CenterVertically
   ) {
-    MochiTextField(
-      value = address,
-      onValueChange = {},
-      enabled = false,
-      clearButton = false,
-      modifier = Modifier
-        .weight(1f)
-        .clickable { context.copyBridgeAddress(address) },
-      trailing = {
-        MochiIconButton(
-          onClick = { context.copyBridgeAddress(address) },
-          style = MochiButtonStyle.Text,
-          size = 40.dp,
-          content = {
-            MochiLucideIcon("link", contentDescription = stringResource(R.string.connection_copy_address))
-          }
-        )
-      }
-    )
+    Box(modifier = Modifier.weight(1f)) {
+      MochiTextField(
+        value = address,
+        onValueChange = {},
+        enabled = false,
+        clearButton = false,
+        colors = MochiTextFieldDefaults.colors(content = Color.Transparent),
+        modifier = Modifier
+          .fillMaxWidth()
+          .clickable { context.copyBridgeAddress(address) }
+      )
+      MochiText(
+        address,
+        modifier = Modifier
+          .align(Alignment.CenterStart)
+          .padding(start = 16.dp, end = 62.dp),
+        color = MochiTheme.colorScheme.onSurface,
+        style = MochiTheme.textStyles.body,
+        maxLines = 1
+      )
+      MochiIconButton(
+        onClick = { context.copyBridgeAddress(address) },
+        style = MochiButtonStyle.Text,
+        size = 40.dp,
+        modifier = Modifier.align(Alignment.CenterEnd).padding(end = 6.dp),
+        content = {
+          MochiLucideIcon("link", contentDescription = stringResource(R.string.connection_copy_address))
+        }
+      )
+    }
   }
 }
 
