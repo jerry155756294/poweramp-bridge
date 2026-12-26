@@ -1,47 +1,39 @@
 # Poweramp Bridge
 
-[Download the latest release](https://github.com/jerry155756294/poweramp-bridge/releases/latest)
+Control Poweramp on Android using a [MusicBee Remote](https://github.com/musicbeeremote/mbrc) controller.
 
-## Introduction
+**[Download the latest APK](https://github.com/jerry155756294/poweramp-bridge/releases/latest)**
 
-Poweramp Bridge is an Android receiver that lets a MusicBee Remote sender control Poweramp through the Poweramp API.
-
-The app reimplements and stays compatible with the [MusicBee Remote](https://github.com/musicbeeremote/mbrc) TCP/JSON protocol. It is an independent implementation and does not include the sender's source code. The Android UI uses [Mochi Compose](https://github.com/feice11/mochi-compose).
+Poweramp Bridge receives MusicBee Remote TCP/JSON commands and forwards them to Poweramp through the Poweramp API. It is an independent compatibility implementation, does not include MusicBee Remote sender source code, and is not affiliated with MusicBee Remote. The Android interface uses [Mochi Compose](https://github.com/feice11/mochi-compose).
 
 ## Features
 
-- Playback, seeking, volume, repeat, shuffle, ratings, lyrics, covers, queues, and playlists
-- Poweramp-backed library browsing, queue data, playlist data, and radio-station discovery
-- TCP listener and multicast discovery responder for MusicBee Remote
-- Connection status, diagnostics, and logcat evidence for protocol, command, Poweramp, and disconnect events
-- Foreground service support for continued operation when the screen is off, subject to Android and device battery settings
+- Playback controls, seeking, volume, repeat, shuffle, and ratings
+- Lyrics, album covers, queues, playlists, library browsing, and radio-station discovery
+- TCP connections and multicast discovery compatible with MusicBee Remote
+- Connection status, diagnostics, and protocol/Poweramp event logs
+- Foreground service for continued operation, subject to Android background restrictions
 
 ## Getting Started
 
-1. Download and install the signed APK from the [latest release](https://github.com/jerry155756294/poweramp-bridge/releases/latest)
-2. Install Poweramp on the receiver device
-3. Enter the displayed IP address and TCP port in the MusicBee Remote controller
-4. Grant Poweramp data access when prompted and keep the foreground-service notification enabled
+1. Install the signed APK from the [latest release](https://github.com/jerry155756294/poweramp-bridge/releases/latest) and install Poweramp on the Android device.
+2. Open Poweramp Bridge and start the Bridge from the **Connect** tab.
+3. Enter the displayed IP address and TCP port in your MusicBee Remote controller.
+4. Grant Poweramp data access when prompted and keep the foreground-service notification enabled.
 
-The receiver and sender must be able to reach each other over the same LAN or through a reachable network tunneling service. Screen-off operation may require unrestricted battery use, background activity, or auto-launch permissions on some devices.
+The controller must be able to reach the Android device over a LAN or another reachable network (such as Tailscale). For screen-off use, some devices require unrestricted battery use or background/auto-launch permissions.
 
 ## Development
 
-Build requirements:
-
-- JDK 17
-- Android SDK Platform 36
-- Android Build Tools 36.0.0
-
-Compile and run the focused JVM tests:
+Requires **JDK 17**, **Android SDK Platform 36**, and **Build Tools 36.0.0**.
 
 ```bash
 ./gradlew --no-daemon compileDebugKotlin
 ./gradlew --no-daemon testDebugUnitTest
 ```
 
-On Windows, use `gradlew.bat` in place of `./gradlew`. GitHub Actions is the release build path and produces the signed APK and AAB.
+On Windows, use `gradlew.bat` instead of `./gradlew`. GitHub Actions builds signed release APK and AAB artifacts. JVM tests do not replace testing with a real MusicBee Remote controller and Poweramp.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
