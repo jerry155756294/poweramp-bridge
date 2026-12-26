@@ -48,17 +48,6 @@ The unit suite covers protocol encoding and decoding, handshake and socket roles
 
 JVM tests do not prove a live sender-to-Poweramp session. A runtime check should separately record sender emission, bridge receipt, Poweramp dispatch, observed playback state, one broadcast socket plus short-lived request and probe sockets, same-sender reconnect, and screen-off behavior. Queue, radio, library, and cover compatibility still need broader real-sender verification.
 
-## Development with Codex and GPT-5.6
-
-The submission-period work used Codex with GPT-5.6 in a test-first loop. The process was to inspect a failure or protocol trace, add a focused regression, make the smallest fix, then stabilize the test environment and rerun the JVM suite. The repository commits show the implementation history:
-
-- `4ea5ce7` kept the foreground receiver available with a connected-device service type, CPU and Wi-Fi runtime locks, and battery-optimization guidance for screen-off operation.
-- `3bb1289` refined the connection-first UI, network-address selection, and state tests so the address and service state appear before diagnostics.
-- `5ae674e` bounded `verifyconnection` probe sockets with a named idle timeout and routed an already-running Bridge restart through the explicit restart action.
-- `a637426`, `e37df29`, and `a3ff09b` made those regressions reproducible on the JVM instead of treating an unstable local test environment as product behavior.
-
-The main Codex thread's `/feedback` Session ID is required for the final Devpost form and is intentionally left as an input in [`submission/JUDGE_CHECKLIST.md`](submission/JUDGE_CHECKLIST.md).
-
 ## Compatibility boundaries
 
 - Queue, radio, library, and cover paths are implemented but still need broad real-sender verification.
