@@ -48,12 +48,6 @@ The unit suite covers protocol encoding and decoding, handshake and socket roles
 
 JVM tests do not prove a live sender-to-Poweramp session. A runtime check should separately record sender emission, bridge receipt, Poweramp dispatch, observed playback state, one broadcast socket plus short-lived request and probe sockets, same-sender reconnect, and screen-off behavior. Queue, radio, library, and cover compatibility still need broader real-sender verification.
 
-## Compatibility boundaries
-
-- Queue, radio, library, and cover paths are implemented but still need broad real-sender verification.
-- Sender UI behavior and bridge execution are diagnosed separately. A shell payload or receiver log can prove the bridge path even when a sender UI action does not emit its expected command.
-- Multi-sender coordination, shared-token authentication, and full MusicBee feature parity are outside the current scope.
-
 ## Same-device media-session caveat
 
 On some Android builds, a same-device sender or SystemUI MediaSession can take media-button priority and cause Poweramp to receive `pause`. Treat this as a device media-session arbitration issue until receiver protocol and Poweramp logs show that a bridge command caused it.
