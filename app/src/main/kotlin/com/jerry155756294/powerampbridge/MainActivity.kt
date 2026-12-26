@@ -116,6 +116,7 @@ private fun BridgeApp(
   MochiTabScaffold(
     items = tabs,
     adaptiveNavigation = false,
+    collapseOnScroll = false,
     background = MochiTheme.colorScheme.background
   ) { index ->
     when (BridgeDestination.entries[index]) {
