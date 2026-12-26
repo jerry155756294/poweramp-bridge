@@ -16,9 +16,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.animation.animateFloatAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -29,6 +31,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -49,6 +52,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import ui.feice.mochi.basic.MochiButton
 import ui.feice.mochi.basic.MochiButtonStyle
+import ui.feice.mochi.basic.MochiIconButton
 import ui.feice.mochi.basic.MochiSwitch
 import ui.feice.mochi.basic.MochiTabItem
 import ui.feice.mochi.basic.MochiTextField
@@ -109,7 +113,7 @@ private fun BridgeApp(
       MochiLucideIcon("link", tint = tint)
     },
     MochiTabItem(stringResource(R.string.tab_diagnostics)) { tint ->
-      MochiLucideIcon("scan", tint = tint)
+      MochiLucideIcon("code", tint = tint)
     }
   )
 
@@ -324,23 +328,67 @@ private fun AddressCard(
         )
       }
       if (otherAddresses.isNotEmpty()) {
+        val arrowRotation by animateFloatAsState(
+          targetValue = if (expanded) 90f else 0f,
+          label = "otherAddressesArrow"
+        )
         MochiListRow(
           title = stringResource(R.string.connection_other_addresses, otherAddresses.size),
           onClick = onToggleExpanded,
-          chevron = true,
+          trailing = {
+            MochiIconButton(
+              onClick = onToggleExpanded,
+              style = MochiButtonStyle.Text,
+              size = 40.dp,
+              content = {
+                MochiLucideIcon(
+                  "chevron-right",
+                  modifier = Modifier.graphicsLayer { rotationZ = arrowRotation },
+                  contentDescription = null
+                )
+              }
+            )
+          },
           modifier = Modifier.padding(top = 8.dp)
         )
         if (expanded) {
           otherAddresses.forEach { otherAddress ->
-            MochiListRow(
-              title = stringResource(R.string.connection_other_address),
-              subtitle = otherAddress,
-              trailing = { CopyButton(otherAddress) }
-            )
+            ReadOnlyAddressField(otherAddress)
           }
         }
       }
     }
+  }
+}
+
+@Composable
+private fun ReadOnlyAddressField(address: String) {
+  val context = LocalContext.current
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .padding(top = 8.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    MochiTextField(
+      value = address,
+      onValueChange = {},
+      enabled = false,
+      clearButton = false,
+      modifier = Modifier
+        .weight(1f)
+        .clickable { context.copyBridgeAddress(address) },
+      trailing = {
+        MochiIconButton(
+          onClick = { context.copyBridgeAddress(address) },
+          style = MochiButtonStyle.Text,
+          size = 40.dp,
+          content = {
+            MochiLucideIcon("link", contentDescription = stringResource(R.string.connection_copy_address))
+          }
+        )
+      }
+    )
   }
 }
 
