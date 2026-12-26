@@ -20,7 +20,7 @@ val appVersionCode = providers.gradleProperty("appVersionCode")
   ?: 3
 val appVersionName = providers.gradleProperty("appVersionName")
   .orNull
-  ?: "0.1.2"
+  ?: "1.0.1"
 val releaseTaskRequested = gradle.startParameter.taskNames.any { taskName ->
   taskName.substringAfterLast(':').contains("Release", ignoreCase = true)
 }
