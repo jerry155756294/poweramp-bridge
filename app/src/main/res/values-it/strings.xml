@@ -12,7 +12,7 @@
   <string name="settings_port_label">Porta TCP</string>
   <string name="settings_port_hint">Usa la stessa porta per MusicBee Remote</string>
   <string name="settings_service_title">Servizio</string>
-  <string name="settings_start_on_boot">Avvia Bridge all'accensione</string>
+  <string name="settings_start_on_boot">Avvia Bridge all avvio del dispositivo</string>
   <string name="settings_foreground_persistent">Mantieni la notifica del servizio</string>
   <string name="settings_foreground_explanation">Android richiede una notifica del servizio in primo piano mentre Bridge è in esecuzione</string>
   <string name="service_section_title">Servizio</string>
