@@ -46,7 +46,7 @@
   <string name="settings_start_on_boot">端末の起動後に Bridge を起動</string>
   <string name="settings_start_explanation">2 つの設定は独立しています。1 つはアプリ、もう 1 つは端末に従います。</string>
   <string name="settings_foreground_persistent">フォアグラウンド通知を保持</string>
-  <string name="settings_foreground_explanation">Bridge の実行中、Android はフォアグラウンドサービス通知を必要とします。</string>
+  <string name="settings_foreground_explanation">MusicBee Remote の実行中、Android はフォアグラウンドサービス通知を必要とします。</string>
   <string name="settings_minimal_diagnostics">簡易通知モード</string>
   <string name="settings_advanced_diagnostics">詳細診断</string>
   <string name="settings_advanced_on">診断画面にプロトコル分類とハンドシェイクの詳細を表示します。</string>

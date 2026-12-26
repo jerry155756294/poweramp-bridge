@@ -52,7 +52,7 @@
   <string name="settings_start_on_boot">Start Bridge after device boot</string>
   <string name="settings_start_explanation">These options are independent: one follows the app, the other follows the device.</string>
   <string name="settings_foreground_persistent">Keep the foreground-service notification</string>
-  <string name="settings_foreground_explanation">Android requires a foreground service to show a notification while Bridge is running.</string>
+  <string name="settings_foreground_explanation">Android requires a foreground service to show a notification while MusicBee Remote is running.</string>
   <string name="settings_minimal_diagnostics">Minimal notification mode</string>
   <string name="settings_advanced_diagnostics">Advanced diagnostics</string>
   <string name="settings_advanced_on">Raw protocol categories and handshake details are shown in Diagnostics.</string>

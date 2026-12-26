@@ -46,7 +46,7 @@
   <string name="settings_start_on_boot">设备开机后自动启动 Bridge</string>
   <string name="settings_start_explanation">两个选项彼此独立：一个跟随 app，另一个跟随设备。</string>
   <string name="settings_foreground_persistent">保留前台服务通知</string>
-  <string name="settings_foreground_explanation">Bridge 运行时，Android 要求前台服务显示通知。</string>
+  <string name="settings_foreground_explanation">MusicBee Remote 运行时，Android 要求前台服务显示通知。</string>
   <string name="settings_minimal_diagnostics">极简通知模式</string>
   <string name="settings_advanced_diagnostics">高级诊断</string>
   <string name="settings_advanced_on">诊断页会显示原始协议分类和握手详情。</string>

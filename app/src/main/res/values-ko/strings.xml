@@ -46,7 +46,7 @@
   <string name="settings_start_on_boot">기기 부팅 후 Bridge 시작</string>
   <string name="settings_start_explanation">두 설정은 독립적입니다. 하나는 앱을, 다른 하나는 기기를 따릅니다.</string>
   <string name="settings_foreground_persistent">포그라운드 서비스 알림 유지</string>
-  <string name="settings_foreground_explanation">Bridge가 실행되는 동안 Android는 포그라운드 서비스 알림을 요구합니다.</string>
+  <string name="settings_foreground_explanation">MusicBee Remote가 실행되는 동안 Android는 포그라운드 서비스 알림을 요구합니다.</string>
   <string name="settings_minimal_diagnostics">간단 알림 모드</string>
   <string name="settings_advanced_diagnostics">고급 진단</string>
   <string name="settings_advanced_on">진단 화면에 원시 프로토콜 분류와 핸드셰이크 세부 정보가 표시됩니다.</string>
