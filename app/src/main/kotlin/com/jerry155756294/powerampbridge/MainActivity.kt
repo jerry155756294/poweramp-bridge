@@ -11,7 +11,7 @@ import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.StringRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,28 +22,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.weight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.BugReport
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -51,19 +33,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jerry155756294.powerampbridge.bridge.BridgeService
 import com.jerry155756294.powerampbridge.bridge.BridgeUiState
 import com.jerry155756294.powerampbridge.bridge.LogEntry
@@ -72,6 +52,16 @@ import com.jerry155756294.powerampbridge.data.BridgeSettingsRepository
 import com.jerry155756294.powerampbridge.ui.BridgeTheme
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import ui.feice.mochi.basic.MochiButton
+import ui.feice.mochi.basic.MochiButtonStyle
+import ui.feice.mochi.basic.MochiSurface
+import ui.feice.mochi.basic.MochiSwitch
+import ui.feice.mochi.basic.MochiText
+import ui.feice.mochi.basic.MochiTextField
+import ui.feice.mochi.list.MochiListRow
+import ui.feice.mochi.list.MochiListSection
+import ui.feice.mochi.theme.MochiTheme
+import ui.feice.mochi.utils.mochiEnableEdgeToEdge
 
 class MainActivity : ComponentActivity() {
   private val notificationPermission =
@@ -80,6 +70,7 @@ class MainActivity : ComponentActivity() {
     registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
   override fun onCreate(savedInstanceState: Bundle?) {
+    mochiEnableEdgeToEdge()
     super.onCreate(savedInstanceState)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
       notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -91,14 +82,12 @@ class MainActivity : ComponentActivity() {
     val app = application as BridgeApplication
     setContent {
       BridgeTheme {
-        Surface(modifier = Modifier.fillMaxSize()) {
-          BridgeApp(
-            state = app.appContainer.stateRepository.state,
-            settingsRepository = app.appContainer.settingsRepository,
-            onStart = { serviceRunning -> BridgeService.startOrRestart(this, serviceRunning) },
-            onStop = { BridgeService.stop(this) }
-          )
-        }
+        BridgeApp(
+          state = app.appContainer.stateRepository.state,
+          settingsRepository = app.appContainer.settingsRepository,
+          onStart = { serviceRunning -> BridgeService.startOrRestart(this, serviceRunning) },
+          onStop = { BridgeService.stop(this) }
+        )
       }
     }
     BridgeService.start(this)
@@ -116,39 +105,25 @@ private fun BridgeApp(
   val settings by settingsRepository.settings.collectAsStateWithLifecycle(initialValue = BridgeSettings())
   var selectedDestination by remember { mutableStateOf(BridgeDestination.Connect) }
 
-  Scaffold(
-    containerColor = MaterialTheme.colorScheme.background,
-    bottomBar = {
-      BottomNavigationBar(
-        selectedDestination = selectedDestination,
-        onSelectDestination = { selectedDestination = it }
-      )
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .background(MochiTheme.colorScheme.background)
+      .navigationBarsPadding()
+  ) {
+    Box(modifier = Modifier.weight(1f)) {
+      when (selectedDestination) {
+        BridgeDestination.Connect -> ConnectTab(uiState, settings, onStart, onStop, settingsRepository)
+        BridgeDestination.Diagnostics -> DiagnosticsTab(uiState)
+      }
     }
-  ) { padding ->
-    when (selectedDestination) {
-      BridgeDestination.Connect -> ConnectTab(
-        uiState = uiState,
-        settings = settings,
-        onStart = onStart,
-        onStop = onStop,
-        repository = settingsRepository,
-        modifier = Modifier.padding(padding)
-      )
-      BridgeDestination.Diagnostics -> DiagnosticsTab(
-        uiState = uiState,
-        modifier = Modifier.padding(padding)
-      )
-    }
+    BottomNavigationBar(selectedDestination) { selectedDestination = it }
   }
 }
 
-private enum class BridgeDestination(
-  @StringRes val titleRes: Int,
-  @StringRes val subtitleRes: Int,
-  val icon: ImageVector
-) {
-  Connect(R.string.tab_connect, R.string.tab_connect_subtitle, Icons.Rounded.Tune),
-  Diagnostics(R.string.tab_diagnostics, R.string.tab_diagnostics_subtitle, Icons.Rounded.BugReport)
+private enum class BridgeDestination(val titleRes: Int, val subtitleRes: Int) {
+  Connect(R.string.tab_connect, R.string.tab_connect_subtitle),
+  Diagnostics(R.string.tab_diagnostics, R.string.tab_diagnostics_subtitle)
 }
 
 @Composable
@@ -156,36 +131,20 @@ private fun BottomNavigationBar(
   selectedDestination: BridgeDestination,
   onSelectDestination: (BridgeDestination) -> Unit
 ) {
-  Surface(
-    color = MaterialTheme.colorScheme.background,
-    tonalElevation = 0.dp,
-    modifier = Modifier.navigationBarsPadding()
+  MochiSurface(
+    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)
   ) {
-    Card(
-      modifier = Modifier
-        .fillMaxWidth()
-        .padding(horizontal = 16.dp, vertical = 12.dp),
-      shape = MaterialTheme.shapes.extraLarge,
-      colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-      elevation = CardDefaults.cardElevation(defaultElevation = 10.dp)
+    Row(
+      modifier = Modifier.padding(6.dp),
+      horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-      NavigationBar(
-        containerColor = MaterialTheme.colorScheme.surface,
-        tonalElevation = 0.dp
-      ) {
-        BridgeDestination.entries.forEach { destination ->
-          NavigationBarItem(
-            selected = selectedDestination == destination,
-            onClick = { onSelectDestination(destination) },
-            icon = {
-              androidx.compose.material3.Icon(
-                imageVector = destination.icon,
-                contentDescription = stringResource(destination.titleRes)
-              )
-            },
-            label = { Text(stringResource(destination.titleRes)) }
-          )
-        }
+      BridgeDestination.entries.forEach { destination ->
+        MochiButton(
+          onClick = { onSelectDestination(destination) },
+          modifier = Modifier.weight(1f),
+          style = if (selectedDestination == destination) MochiButtonStyle.Filled else MochiButtonStyle.Tonal,
+          content = { MochiText(stringResource(destination.titleRes)) }
+        )
       }
     }
   }
@@ -197,8 +156,7 @@ private fun ConnectTab(
   settings: BridgeSettings,
   onStart: (serviceRunning: Boolean) -> Unit,
   onStop: () -> Unit,
-  repository: BridgeSettingsRepository,
-  modifier: Modifier = Modifier
+  repository: BridgeSettingsRepository
 ) {
   val running = uiState.listenerActive
   val address = uiState.localAddresses.firstOrNull()
@@ -209,11 +167,9 @@ private fun ConnectTab(
     running -> stringResource(R.string.service_ready)
     else -> stringResource(R.string.service_stopped)
   }
+
   Column(
-    modifier = modifier
-      .fillMaxSize()
-      .verticalScroll(rememberScrollState())
-      .padding(horizontal = 16.dp, vertical = 20.dp),
+    modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 20.dp),
     verticalArrangement = Arrangement.spacedBy(16.dp)
   ) {
     ScreenHero(
@@ -224,17 +180,13 @@ private fun ConnectTab(
 
     SectionCard(stringResource(R.string.connection_address_title)) {
       if (address == null) {
-        Text(stringResource(R.string.connection_no_address))
+        MochiText(stringResource(R.string.connection_no_address))
       } else {
-        Text(
+        MochiText(
           text = "$address:${if (running) uiState.listenPort else settings.port}",
-          style = MaterialTheme.typography.headlineSmall,
-          fontWeight = FontWeight.Bold
+          style = MochiTheme.textStyles.headlineSmall.copy(fontWeight = FontWeight.Bold)
         )
-        Text(
-          text = stringResource(R.string.connection_address_hint),
-          style = MaterialTheme.typography.bodySmall
-        )
+        MochiText(stringResource(R.string.connection_address_hint), style = MochiTheme.textStyles.footnote)
       }
       uiState.localAddresses.drop(1).forEach { extraAddress ->
         StatusLine(stringResource(R.string.connection_other_address), "$extraAddress:${settings.port}")
@@ -249,31 +201,21 @@ private fun ConnectTab(
         stringResource(R.string.poweramp_availability),
         stringResource(if (uiState.powerampAvailable) R.string.connected else R.string.not_detected)
       )
-      StatusLine(
-        stringResource(R.string.playback_status),
-        playbackStateLabel(uiState.playback.state)
-      )
+      StatusLine(stringResource(R.string.playback_status), playbackStateLabel(uiState.playback.state))
     }
 
     SectionCard(stringResource(R.string.settings_network_title)) {
-      OutlinedTextField(
+      MochiTextField(
         value = portText,
         onValueChange = {
           portText = it.filter(Char::isDigit)
           portText.toIntOrNull()?.let { port -> scope.launch { repository.updatePort(port) } }
         },
-        label = { Text(stringResource(R.string.settings_port_label)) },
+        placeholder = stringResource(R.string.settings_port_label),
+        supportingText = stringResource(R.string.settings_port_hint),
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.large,
-        colors = OutlinedTextFieldDefaults.colors(
-          focusedContainerColor = MaterialTheme.colorScheme.surface,
-          unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-          focusedBorderColor = MaterialTheme.colorScheme.primary,
-          unfocusedBorderColor = MaterialTheme.colorScheme.outline
-        )
+        modifier = Modifier.fillMaxWidth()
       )
-      Text(stringResource(R.string.settings_port_hint), style = MaterialTheme.typography.bodySmall)
     }
 
     SectionCard(stringResource(R.string.settings_service_title)) {
@@ -283,7 +225,7 @@ private fun ConnectTab(
       SettingSwitch(stringResource(R.string.settings_foreground_persistent), settings.foregroundPersistent) {
         scope.launch { repository.updateForegroundPersistent(it) }
       }
-      Text(stringResource(R.string.settings_foreground_explanation), style = MaterialTheme.typography.bodySmall)
+      MochiText(stringResource(R.string.settings_foreground_explanation), style = MochiTheme.textStyles.footnote)
     }
 
     BatteryOptimizationCard()
@@ -291,15 +233,9 @@ private fun ConnectTab(
 }
 
 @Composable
-private fun DiagnosticsTab(
-  uiState: BridgeUiState,
-  modifier: Modifier = Modifier
-) {
+private fun DiagnosticsTab(uiState: BridgeUiState) {
   Column(
-    modifier = modifier
-      .fillMaxSize()
-      .verticalScroll(rememberScrollState())
-      .padding(horizontal = 16.dp, vertical = 20.dp),
+    modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 20.dp),
     verticalArrangement = Arrangement.spacedBy(16.dp)
   ) {
     ScreenHero(
@@ -307,75 +243,34 @@ private fun DiagnosticsTab(
       accent = stringResource(R.string.diagnostics_protocol_raw),
       summary = stringResource(R.string.diagnostics_summary)
     )
-    SectionCard(stringResource(R.string.diagnostics_protocol_raw)) {
-      EventList(uiState.recentProtocolEvents)
-    }
-    SectionCard(stringResource(R.string.diagnostics_commands)) {
-      EventList(uiState.recentCommands)
-    }
-    SectionCard(stringResource(R.string.diagnostics_poweramp)) {
-      EventList(uiState.recentPowerampEvents)
-    }
+    SectionCard(stringResource(R.string.diagnostics_protocol_raw)) { EventList(uiState.recentProtocolEvents) }
+    SectionCard(stringResource(R.string.diagnostics_commands)) { EventList(uiState.recentCommands) }
+    SectionCard(stringResource(R.string.diagnostics_poweramp)) { EventList(uiState.recentPowerampEvents) }
   }
 }
 
 @Composable
 private fun ScreenHero(destination: BridgeDestination, accent: String, summary: String) {
-  Card(
+  MochiSurface(
     modifier = Modifier.fillMaxWidth(),
-    shape = MaterialTheme.shapes.extraLarge,
-    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+    color = MochiTheme.colorScheme.primaryContainer,
+    contentColor = MochiTheme.colorScheme.onPrimaryContainer
   ) {
-    Column(
-      modifier = Modifier.fillMaxWidth().padding(20.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-      ) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-          Text(
-            stringResource(R.string.app_name),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.78f)
-          )
-          Text(
-            stringResource(destination.titleRes),
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onPrimaryContainer
-          )
-        }
-        Surface(
-          shape = MaterialTheme.shapes.large,
-          color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.1f)
-        ) {
-          Box(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
-            androidx.compose.material3.Icon(
-              imageVector = destination.icon,
-              contentDescription = null,
-              tint = MaterialTheme.colorScheme.onPrimaryContainer,
-              modifier = Modifier.size(24.dp)
-            )
-          }
-        }
-      }
-      Text(
-        stringResource(destination.subtitleRes),
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.82f)
+    Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+      MochiText(stringResource(R.string.app_name), style = MochiTheme.textStyles.labelLarge)
+      MochiText(
+        stringResource(destination.titleRes),
+        style = MochiTheme.textStyles.largeTitle.copy(fontWeight = FontWeight.Bold)
       )
-      Surface(
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.78f)
+      MochiText(stringResource(destination.subtitleRes), style = MochiTheme.textStyles.body)
+      MochiSurface(
+        color = MochiTheme.colorScheme.surface.copy(alpha = 0.78f),
+        contentColor = MochiTheme.colorScheme.onSurface
       ) {
-        Text(
+        MochiText(
           "$accent | $summary",
-          style = MaterialTheme.typography.bodyMedium,
-          color = MaterialTheme.colorScheme.onSurface,
-          modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)
+          modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+          style = MochiTheme.textStyles.body
         )
       }
     }
@@ -411,16 +306,15 @@ private fun StatusHighlights(uiState: BridgeUiState) {
 
 @Composable
 private fun HighlightChip(label: String, value: String) {
-  Surface(
-    shape = MaterialTheme.shapes.large,
-    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.78f)
-  ) {
-    Column(
-      modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-      verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-      Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-      Text(value, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+  MochiSurface(color = MochiTheme.colorScheme.surfaceVariant) {
+    Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      MochiText(label, style = MochiTheme.textStyles.labelMedium)
+      MochiText(
+        value,
+        style = MochiTheme.textStyles.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+      )
     }
   }
 }
@@ -433,74 +327,46 @@ private fun ServiceActionRow(
   onStop: () -> Unit
 ) {
   Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-    Button(
+    MochiButton(
       onClick = { onStart(serviceRunning) },
       enabled = !serviceStopping,
       modifier = Modifier.weight(1f),
-      shape = MaterialTheme.shapes.large,
-      colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
-    ) {
-      Text(stringResource(if (serviceRunning) R.string.restart_bridge else R.string.start_bridge))
-    }
-    TextButton(
+      content = { MochiText(stringResource(if (serviceRunning) R.string.restart_bridge else R.string.start_bridge)) }
+    )
+    MochiButton(
       onClick = onStop,
       enabled = !serviceStopping,
       modifier = Modifier.weight(1f),
-      shape = MaterialTheme.shapes.large
-    ) {
-      Text(stringResource(R.string.stop_bridge))
-    }
+      style = MochiButtonStyle.Text,
+      content = { MochiText(stringResource(R.string.stop_bridge)) }
+    )
   }
 }
 
 @Composable
 private fun EventList(events: List<LogEntry>) {
   if (events.isEmpty()) {
-    Text(stringResource(R.string.no_events))
+    MochiText(stringResource(R.string.no_events))
     return
   }
   events.forEach { entry ->
-    StatusLine(entry.timestamp, entry.message)
+    MochiListRow(title = entry.timestamp, subtitle = entry.message)
   }
 }
 
 @Composable
 private fun SectionCard(title: String, content: @Composable () -> Unit) {
-  Card(
-    modifier = Modifier.fillMaxWidth(),
-    shape = MaterialTheme.shapes.extraLarge,
-    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-  ) {
-    Column(
-      modifier = Modifier.fillMaxWidth().padding(18.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-      Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-      HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f))
-      content()
-    }
-  }
+  MochiListSection(header = title, content = content)
 }
 
 @Composable
 private fun SettingSwitch(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
-  Row(
-    modifier = Modifier.fillMaxWidth(),
-    horizontalArrangement = Arrangement.SpaceBetween,
-    verticalAlignment = Alignment.CenterVertically
-  ) {
-    Text(label, modifier = Modifier.weight(1f).padding(end = 12.dp))
-    Switch(checked = checked, onCheckedChange = onCheckedChange)
-  }
+  MochiListRow(title = label, trailing = { MochiSwitch(checked = checked, onCheckedChange = onCheckedChange) })
 }
 
 @Composable
 private fun StatusLine(label: String, value: String) {
-  Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-    Text(label, style = MaterialTheme.typography.labelMedium)
-    Text(value, style = MaterialTheme.typography.bodyMedium)
-  }
+  MochiListRow(title = label, value = value)
 }
 
 @Composable
@@ -511,9 +377,7 @@ private fun BatteryOptimizationCard() {
 
   DisposableEffect(context, lifecycleOwner) {
     val observer = LifecycleEventObserver { _, event ->
-      if (event == Lifecycle.Event.ON_RESUME) {
-        isExempt = context.isIgnoringBatteryOptimizations()
-      }
+      if (event == Lifecycle.Event.ON_RESUME) isExempt = context.isIgnoringBatteryOptimizations()
     }
     lifecycleOwner.lifecycle.addObserver(observer)
     onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
@@ -522,35 +386,25 @@ private fun BatteryOptimizationCard() {
   if (isExempt) return
 
   SectionCard(stringResource(R.string.settings_background_title)) {
-    Text(
+    MochiText(
       stringResource(R.string.settings_background_restricted),
-      style = MaterialTheme.typography.titleSmall,
-      fontWeight = FontWeight.SemiBold
+      style = MochiTheme.textStyles.titleSmall.copy(fontWeight = FontWeight.SemiBold)
     )
-    Text(
-      stringResource(R.string.settings_background_restricted_summary),
-      style = MaterialTheme.typography.bodySmall
-    )
-    Button(
+    MochiText(stringResource(R.string.settings_background_restricted_summary), style = MochiTheme.textStyles.footnote)
+    MochiButton(
       onClick = {
         context.requestBatteryOptimizationExemption()
         isExempt = context.isIgnoringBatteryOptimizations()
       },
       modifier = Modifier.fillMaxWidth(),
-      shape = MaterialTheme.shapes.large
-    ) {
-      Text(
-        stringResource(R.string.settings_allow_unrestricted)
-      )
-    }
+      content = { MochiText(stringResource(R.string.settings_allow_unrestricted)) }
+    )
   }
 }
 
 private fun Context.isIgnoringBatteryOptimizations(): Boolean {
   if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true
-  return getSystemService(PowerManager::class.java)
-    ?.isIgnoringBatteryOptimizations(packageName)
-    ?: false
+  return getSystemService(PowerManager::class.java)?.isIgnoringBatteryOptimizations(packageName) ?: false
 }
 
 private fun Context.requestBatteryOptimizationExemption() {
@@ -561,9 +415,7 @@ private fun Context.requestBatteryOptimizationExemption() {
     Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).setData(packageUri)
   }
   runCatching { startActivity(intent) }
-    .onFailure {
-      startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).setData(packageUri))
-    }
+    .onFailure { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).setData(packageUri)) }
 }
 
 @Composable
