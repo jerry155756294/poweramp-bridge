@@ -38,6 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -258,6 +259,7 @@ private fun ConnectTab(
     }
 
     item(key = "battery-optimization") { BatteryOptimizationCard() }
+    item(key = "project-credit") { ProjectCredit() }
   }
 }
 
@@ -421,6 +423,34 @@ private fun CopyButton(value: String) {
     style = MochiButtonStyle.Tonal,
     content = { MochiText(stringResource(R.string.connection_copy_address)) }
   )
+}
+
+@Composable
+private fun ProjectCredit() {
+  val context = LocalContext.current
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .padding(top = 4.dp, bottom = 24.dp),
+    horizontalArrangement = Arrangement.Center,
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    MochiText(
+      "Poweramp Bridge by ",
+      style = MochiTheme.textStyles.footnote,
+      color = MochiTheme.colorScheme.onSurfaceVariant
+    )
+    MochiText(
+      "jerry155756294",
+      modifier = Modifier.clickable {
+        runCatching {
+          context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/jerry155756294")))
+        }
+      },
+      style = MochiTheme.textStyles.footnote.copy(textDecoration = TextDecoration.Underline),
+      color = MochiTheme.colorScheme.primary
+    )
+  }
 }
 
 private fun Context.copyBridgeAddress(value: String) {
