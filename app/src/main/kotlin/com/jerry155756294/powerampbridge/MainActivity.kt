@@ -256,7 +256,7 @@ private fun ConnectTab(
         }
         MochiText(
           stringResource(R.string.settings_foreground_explanation),
-          modifier = Modifier.padding(horizontal = 16.dp, top = 4.dp, bottom = 14.dp),
+          modifier = Modifier.padding(start = 16.dp, top = 4.dp, end = 16.dp, bottom = 14.dp),
           style = MochiTheme.textStyles.footnote
         )
       }
