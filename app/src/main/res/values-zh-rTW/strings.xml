@@ -33,6 +33,9 @@
   <string name="connection_no_address">目前尚未找到可用的網路位址。</string>
   <string name="connection_address_hint">請在 MBRC 主端使用這個 IP 與 TCP 連接埠。</string>
   <string name="connection_other_address">其他位址</string>
+  <string name="connection_primary_address">目前主要位址</string>
+  <string name="connection_other_addresses">其他位址（%1$d）</string>
+  <string name="connection_copy_address">複製</string>
   <string name="connection_tailscale_title">應該使用哪個網路？</string>
   <string name="connection_tailscale_hint">同一個 Wi-Fi 請使用手機的區網 IP。使用 Tailscale 時，兩台裝置必須登入同一個 tailnet，並使用手機的 Tailscale IP。</string>
   <string name="connection_scan_hint">MBRC 主端也可能自動掃描找到這個 Bridge。</string>
@@ -53,6 +56,9 @@
   <string name="start_bridge">啟動 Bridge</string>
   <string name="restart_bridge">重新啟動 Bridge</string>
   <string name="stop_bridge">停止 Bridge</string>
+  <string name="service_section_title">服務</string>
+  <string name="service_status_label">狀態</string>
+  <string name="connection_status_title">目前狀態</string>
   <string name="listener">監聽器</string>
   <string name="listener_restarting">正在關閉</string>
   <string name="client">主端</string>

@@ -1,6 +1,8 @@
 package com.jerry155756294.powerampbridge
 
 import android.Manifest
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -11,33 +13,26 @@ import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -49,16 +44,23 @@ import com.jerry155756294.powerampbridge.bridge.LogEntry
 import com.jerry155756294.powerampbridge.data.BridgeSettings
 import com.jerry155756294.powerampbridge.data.BridgeSettingsRepository
 import com.jerry155756294.powerampbridge.ui.BridgeTheme
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import ui.feice.mochi.basic.MochiButton
 import ui.feice.mochi.basic.MochiButtonStyle
-import ui.feice.mochi.basic.MochiSurface
 import ui.feice.mochi.basic.MochiSwitch
+import ui.feice.mochi.basic.MochiTabItem
 import ui.feice.mochi.basic.MochiTextField
 import ui.feice.mochi.basic.Text as MochiText
+import ui.feice.mochi.icons.MochiLucideIcon
+import ui.feice.mochi.list.MochiListCard
 import ui.feice.mochi.list.MochiListRow
 import ui.feice.mochi.list.MochiListSection
+import ui.feice.mochi.list.mochiListSection
+import ui.feice.mochi.list.rows
+import ui.feice.mochi.navigation.MochiLazyLargeTitleScaffold
+import ui.feice.mochi.navigation.MochiTabScaffold
 import ui.feice.mochi.theme.MochiTheme
 import ui.feice.mochi.utils.mochiEnableEdgeToEdge
 
@@ -102,51 +104,30 @@ private fun BridgeApp(
 ) {
   val uiState by state.collectAsStateWithLifecycle()
   val settings by settingsRepository.settings.collectAsStateWithLifecycle(initialValue = BridgeSettings())
-  var selectedDestination by remember { mutableStateOf(BridgeDestination.Connect) }
-
-  Column(
-    modifier = Modifier
-      .fillMaxSize()
-      .background(MochiTheme.colorScheme.background)
-      .navigationBarsPadding()
-  ) {
-    Box(modifier = Modifier.weight(1f)) {
-      when (selectedDestination) {
-        BridgeDestination.Connect -> ConnectTab(uiState, settings, onStart, onStop, settingsRepository)
-        BridgeDestination.Diagnostics -> DiagnosticsTab(uiState)
-      }
+  val tabs = persistentListOf(
+    MochiTabItem(stringResource(R.string.tab_connect)) { tint ->
+      MochiLucideIcon("link", tint = tint)
+    },
+    MochiTabItem(stringResource(R.string.tab_diagnostics)) { tint ->
+      MochiLucideIcon("scan", tint = tint)
     }
-    BottomNavigationBar(selectedDestination) { selectedDestination = it }
+  )
+
+  MochiTabScaffold(
+    items = tabs,
+    adaptiveNavigation = false,
+    background = MochiTheme.colorScheme.background
+  ) { index ->
+    when (BridgeDestination.entries[index]) {
+      BridgeDestination.Connect -> ConnectTab(uiState, settings, onStart, onStop, settingsRepository)
+      BridgeDestination.Diagnostics -> DiagnosticsTab(uiState)
+    }
   }
 }
 
 private enum class BridgeDestination(val titleRes: Int, val subtitleRes: Int) {
   Connect(R.string.tab_connect, R.string.tab_connect_subtitle),
   Diagnostics(R.string.tab_diagnostics, R.string.tab_diagnostics_subtitle)
-}
-
-@Composable
-private fun BottomNavigationBar(
-  selectedDestination: BridgeDestination,
-  onSelectDestination: (BridgeDestination) -> Unit
-) {
-  MochiSurface(
-    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)
-  ) {
-    Row(
-      modifier = Modifier.padding(6.dp),
-      horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-      BridgeDestination.entries.forEach { destination ->
-        MochiButton(
-          onClick = { onSelectDestination(destination) },
-          modifier = Modifier.weight(1f),
-          style = if (selectedDestination == destination) MochiButtonStyle.Filled else MochiButtonStyle.Tonal,
-          content = { MochiText(stringResource(destination.titleRes)) }
-        )
-      }
-    }
-  }
 }
 
 @Composable
@@ -160,197 +141,222 @@ private fun ConnectTab(
   val running = uiState.listenerActive
   val address = uiState.localAddresses.firstOrNull()
   val scope = rememberCoroutineScope()
-  var portText by remember(settings.port) { mutableStateOf(settings.port.toString()) }
+  var portText by rememberSaveable(settings.port) { mutableStateOf(settings.port.toString()) }
+  var addressesExpanded by rememberSaveable { mutableStateOf(false) }
   val serviceStatus = when {
     uiState.serviceStopping -> stringResource(R.string.service_restarting)
     running -> stringResource(R.string.service_ready)
     else -> stringResource(R.string.service_stopped)
   }
 
-  Column(
-    modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 20.dp),
-    verticalArrangement = Arrangement.spacedBy(16.dp)
+  MochiLazyLargeTitleScaffold(
+    title = stringResource(R.string.tab_connect),
+    subtitle = stringResource(R.string.tab_connect_subtitle),
+    contentSpacing = 24.dp
   ) {
-    ScreenHero(
-      destination = BridgeDestination.Connect,
-      accent = serviceStatus,
-      summary = stringResource(if (uiState.activeClient == null) R.string.connection_none else R.string.connection_active)
-    )
+    item(key = "connection-address") {
+      AddressCard(
+        address = address?.let { "$it:${if (running) uiState.listenPort else settings.port}" },
+        otherAddresses = uiState.localAddresses.drop(1).map { "$it:${settings.port}" },
+        expanded = addressesExpanded,
+        onToggleExpanded = { addressesExpanded = !addressesExpanded }
+      )
+    }
 
-    SectionCard(stringResource(R.string.connection_address_title)) {
-      if (address == null) {
-        MochiText(stringResource(R.string.connection_no_address))
-      } else {
-        MochiText(
-          text = "$address:${if (running) uiState.listenPort else settings.port}",
-          style = MochiTheme.textStyles.headlineSmall.copy(fontWeight = FontWeight.Bold)
+    item(key = "service-actions") {
+      SectionCard(stringResource(R.string.service_section_title)) {
+        StatusLine(stringResource(R.string.service_status_label), serviceStatus)
+        Row(
+          modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          MochiButton(
+            onClick = { onStart(uiState.serviceRunning) },
+            enabled = !uiState.serviceStopping,
+            modifier = Modifier.weight(1f),
+            style = if (running) MochiButtonStyle.Tonal else MochiButtonStyle.Filled,
+            content = {
+              MochiText(stringResource(if (running) R.string.restart_bridge else R.string.start_bridge))
+            }
+          )
+          MochiButton(
+            onClick = onStop,
+            enabled = !uiState.serviceStopping && uiState.serviceRunning,
+            style = MochiButtonStyle.Text,
+            content = { MochiText(stringResource(R.string.stop_bridge)) }
+          )
+        }
+      }
+    }
+
+    item(key = "current-status") {
+      SectionCard(stringResource(R.string.connection_status_title)) {
+        StatusLine(
+          stringResource(R.string.listener),
+          stringResource(
+            when {
+              uiState.serviceStopping -> R.string.listener_restarting
+              uiState.listenerActive -> R.string.online
+              else -> R.string.offline
+            }
+          )
         )
-        MochiText(stringResource(R.string.connection_address_hint), style = MochiTheme.textStyles.footnote)
-      }
-      uiState.localAddresses.drop(1).forEach { extraAddress ->
-        StatusLine(stringResource(R.string.connection_other_address), "$extraAddress:${settings.port}")
+        StatusLine(stringResource(R.string.client), uiState.activeClient ?: stringResource(R.string.none))
+        StatusLine(
+          stringResource(R.string.poweramp_availability),
+          stringResource(if (uiState.powerampAvailable) R.string.connected else R.string.not_detected)
+        )
+        StatusLine(stringResource(R.string.playback_status), playbackStateLabel(uiState.playback.state))
+        StatusLine(
+          stringResource(R.string.position_sync),
+          stringResource(if (uiState.positionSyncActive) R.string.in_progress else R.string.idle)
+        )
       }
     }
 
-    ServiceActionRow(uiState.serviceRunning, uiState.serviceStopping, onStart, onStop)
-    StatusHighlights(uiState)
-
-    SectionCard(stringResource(R.string.poweramp_section_title)) {
-      StatusLine(
-        stringResource(R.string.poweramp_availability),
-        stringResource(if (uiState.powerampAvailable) R.string.connected else R.string.not_detected)
-      )
-      StatusLine(stringResource(R.string.playback_status), playbackStateLabel(uiState.playback.state))
-    }
-
-    SectionCard(stringResource(R.string.settings_network_title)) {
-      MochiTextField(
-        value = portText,
-        onValueChange = {
-          portText = it.filter(Char::isDigit)
-          portText.toIntOrNull()?.let { port -> scope.launch { repository.updatePort(port) } }
-        },
-        placeholder = stringResource(R.string.settings_port_label),
-        supportingText = stringResource(R.string.settings_port_hint),
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-        modifier = Modifier.fillMaxWidth()
-      )
-    }
-
-    SectionCard(stringResource(R.string.settings_service_title)) {
-      SettingSwitch(stringResource(R.string.settings_start_on_boot), settings.startOnBoot) {
-        scope.launch { repository.updateStartOnBoot(it) }
+    item(key = "network-settings") {
+      Column(modifier = Modifier.fillMaxWidth()) {
+        MochiText(
+          stringResource(R.string.settings_network_title),
+          modifier = Modifier.padding(start = 16.dp, bottom = 10.dp),
+          style = MochiTheme.textStyles.labelLarge
+        )
+        MochiTextField(
+          value = portText,
+          onValueChange = {
+            portText = it.filter(Char::isDigit)
+            it.toIntOrNull()?.let { port -> scope.launch { repository.updatePort(port) } }
+          },
+          placeholder = stringResource(R.string.settings_port_label),
+          supportingText = stringResource(R.string.settings_port_hint),
+          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+          modifier = Modifier.fillMaxWidth()
+        )
       }
-      SettingSwitch(stringResource(R.string.settings_foreground_persistent), settings.foregroundPersistent) {
-        scope.launch { repository.updateForegroundPersistent(it) }
-      }
-      MochiText(stringResource(R.string.settings_foreground_explanation), style = MochiTheme.textStyles.footnote)
     }
 
-    BatteryOptimizationCard()
+    item(key = "service-settings") {
+      MochiListSection(header = stringResource(R.string.settings_service_title)) {
+        SettingSwitch(stringResource(R.string.settings_start_on_boot), settings.startOnBoot) {
+          scope.launch { repository.updateStartOnBoot(it) }
+        }
+        SettingSwitch(stringResource(R.string.settings_foreground_persistent), settings.foregroundPersistent) {
+          scope.launch { repository.updateForegroundPersistent(it) }
+        }
+        MochiText(stringResource(R.string.settings_foreground_explanation), style = MochiTheme.textStyles.footnote)
+      }
+    }
+
+    item(key = "battery-optimization") { BatteryOptimizationCard() }
   }
 }
 
 @Composable
 private fun DiagnosticsTab(uiState: BridgeUiState) {
-  Column(
-    modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 20.dp),
-    verticalArrangement = Arrangement.spacedBy(16.dp)
+  MochiLazyLargeTitleScaffold(
+    title = stringResource(R.string.tab_diagnostics),
+    contentSpacing = 24.dp
   ) {
-    ScreenHero(
-      destination = BridgeDestination.Diagnostics,
-      accent = stringResource(R.string.diagnostics_protocol_raw),
-      summary = stringResource(R.string.diagnostics_summary)
-    )
-    SectionCard(stringResource(R.string.diagnostics_protocol_raw)) { EventList(uiState.recentProtocolEvents) }
-    SectionCard(stringResource(R.string.diagnostics_commands)) { EventList(uiState.recentCommands) }
-    SectionCard(stringResource(R.string.diagnostics_poweramp)) { EventList(uiState.recentPowerampEvents) }
-  }
-}
-
-@Composable
-private fun ScreenHero(destination: BridgeDestination, accent: String, summary: String) {
-  MochiSurface(
-    modifier = Modifier.fillMaxWidth(),
-    color = MochiTheme.colorScheme.primaryContainer,
-    contentColor = MochiTheme.colorScheme.onPrimaryContainer
-  ) {
-    Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-      MochiText(stringResource(R.string.app_name), style = MochiTheme.textStyles.labelLarge)
-      MochiText(
-        stringResource(destination.titleRes),
-        style = MochiTheme.textStyles.largeTitle.copy(fontWeight = FontWeight.Bold)
-      )
-      MochiText(stringResource(destination.subtitleRes), style = MochiTheme.textStyles.body)
-      MochiSurface(
-        color = MochiTheme.colorScheme.surface.copy(alpha = 0.78f),
-        contentColor = MochiTheme.colorScheme.onSurface
-      ) {
-        MochiText(
-          "$accent | $summary",
-          modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-          style = MochiTheme.textStyles.body
-        )
+    mochiListSection("protocol", header = stringResource(R.string.diagnostics_protocol_raw)) {
+      if (uiState.recentProtocolEvents.isEmpty()) {
+        row { MochiText(stringResource(R.string.no_events)) }
+      } else {
+        rows(uiState.recentProtocolEvents) { entry -> EventRow(entry) }
+      }
+    }
+    mochiListSection("commands", header = stringResource(R.string.diagnostics_commands)) {
+      if (uiState.recentCommands.isEmpty()) {
+        row { MochiText(stringResource(R.string.no_events)) }
+      } else {
+        rows(uiState.recentCommands) { entry -> EventRow(entry) }
+      }
+    }
+    mochiListSection("poweramp", header = stringResource(R.string.diagnostics_poweramp)) {
+      if (uiState.recentPowerampEvents.isEmpty()) {
+        row { MochiText(stringResource(R.string.no_events)) }
+      } else {
+        rows(uiState.recentPowerampEvents) { entry -> EventRow(entry) }
       }
     }
   }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun StatusHighlights(uiState: BridgeUiState) {
-  FlowRow(
-    modifier = Modifier.fillMaxWidth(),
-    horizontalArrangement = Arrangement.spacedBy(12.dp),
-    verticalArrangement = Arrangement.spacedBy(12.dp)
-  ) {
-    HighlightChip(
-      stringResource(R.string.listener),
-      stringResource(
-        when {
-          uiState.serviceStopping -> R.string.listener_restarting
-          uiState.listenerActive -> R.string.online
-          else -> R.string.offline
+private fun AddressCard(
+  address: String?,
+  otherAddresses: List<String>,
+  expanded: Boolean,
+  onToggleExpanded: () -> Unit
+) {
+  MochiListCard {
+    Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
+      MochiText(stringResource(R.string.connection_primary_address), style = MochiTheme.textStyles.labelLarge)
+      if (address == null) {
+        MochiText(
+          stringResource(R.string.connection_no_address),
+          modifier = Modifier.padding(top = 6.dp),
+          style = MochiTheme.textStyles.body
+        )
+      } else {
+        Row(
+          modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          MochiText(
+            address,
+            modifier = Modifier.weight(1f),
+            style = MochiTheme.textStyles.titleLarge.copy(fontWeight = FontWeight.Bold)
+          )
+          CopyButton(address)
         }
-      )
-    )
-    HighlightChip(stringResource(R.string.client), uiState.activeClient ?: stringResource(R.string.none))
-    HighlightChip(stringResource(R.string.playback), playbackStateLabel(uiState.playback.state))
-    HighlightChip(
-      stringResource(R.string.position_sync),
-      stringResource(if (uiState.positionSyncActive) R.string.in_progress else R.string.idle)
-    )
-  }
-}
-
-@Composable
-private fun HighlightChip(label: String, value: String) {
-  MochiSurface(color = MochiTheme.colorScheme.surfaceVariant) {
-    Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-      MochiText(label, style = MochiTheme.textStyles.labelMedium)
-      MochiText(
-        value,
-        style = MochiTheme.textStyles.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis
-      )
+        MochiText(
+          stringResource(R.string.connection_address_hint),
+          modifier = Modifier.padding(top = 6.dp),
+          style = MochiTheme.textStyles.footnote
+        )
+      }
+      if (otherAddresses.isNotEmpty()) {
+        MochiListRow(
+          title = stringResource(R.string.connection_other_addresses, otherAddresses.size),
+          onClick = onToggleExpanded,
+          chevron = true,
+          modifier = Modifier.padding(top = 8.dp)
+        )
+        if (expanded) {
+          otherAddresses.forEach { otherAddress ->
+            MochiListRow(
+              title = stringResource(R.string.connection_other_address),
+              subtitle = otherAddress,
+              trailing = { CopyButton(otherAddress) }
+            )
+          }
+        }
+      }
     }
   }
 }
 
 @Composable
-private fun ServiceActionRow(
-  serviceRunning: Boolean,
-  serviceStopping: Boolean,
-  onStart: (serviceRunning: Boolean) -> Unit,
-  onStop: () -> Unit
-) {
-  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-    MochiButton(
-      onClick = { onStart(serviceRunning) },
-      enabled = !serviceStopping,
-      modifier = Modifier.weight(1f),
-      content = { MochiText(stringResource(if (serviceRunning) R.string.restart_bridge else R.string.start_bridge)) }
-    )
-    MochiButton(
-      onClick = onStop,
-      enabled = !serviceStopping,
-      modifier = Modifier.weight(1f),
-      style = MochiButtonStyle.Text,
-      content = { MochiText(stringResource(R.string.stop_bridge)) }
-    )
-  }
+private fun CopyButton(value: String) {
+  val context = LocalContext.current
+  MochiButton(
+    onClick = { context.copyBridgeAddress(value) },
+    style = MochiButtonStyle.Tonal,
+    content = { MochiText(stringResource(R.string.connection_copy_address)) }
+  )
+}
+
+private fun Context.copyBridgeAddress(value: String) {
+  getSystemService(ClipboardManager::class.java)?.setPrimaryClip(
+    ClipData.newPlainText("Poweramp Bridge", value)
+  )
 }
 
 @Composable
-private fun EventList(events: List<LogEntry>) {
-  if (events.isEmpty()) {
-    MochiText(stringResource(R.string.no_events))
-    return
-  }
-  events.forEach { entry ->
-    MochiListRow(title = entry.timestamp, subtitle = entry.message)
-  }
+private fun EventRow(entry: LogEntry) {
+  MochiListRow(title = entry.timestamp, subtitle = entry.message)
 }
 
 @Composable

@@ -35,6 +35,9 @@
   <string name="connection_no_address">No usable network address was found yet.</string>
   <string name="connection_address_hint">Use this IP and TCP port in the MBRC controller.</string>
   <string name="connection_other_address">Other address</string>
+  <string name="connection_primary_address">Primary address</string>
+  <string name="connection_other_addresses">Other addresses (%1$d)</string>
+  <string name="connection_copy_address">Copy</string>
   <string name="connection_tailscale_title">Which network should I use?</string>
   <string name="connection_tailscale_hint">On the same Wi-Fi, use the phone LAN IP. With Tailscale, both devices must be signed in to the same tailnet; use the phone Tailscale IP.</string>
   <string name="connection_scan_hint">The MBRC controller may also discover this bridge automatically.</string>
@@ -64,6 +67,9 @@
   <string name="start_bridge">Start Bridge</string>
   <string name="restart_bridge">Restart Bridge</string>
   <string name="stop_bridge">Stop Bridge</string>
+  <string name="service_section_title">Service</string>
+  <string name="service_status_label">Status</string>
+  <string name="connection_status_title">Current status</string>
   <string name="listener">Listener</string>
   <string name="listener_restarting">Closing…</string>
   <string name="client">Controller</string>
