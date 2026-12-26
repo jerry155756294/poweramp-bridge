@@ -1,0 +1,34 @@
+<resources>
+  <string name="app_name">Poweramp Bridge</string>
+  <string name="tab_connect">Подключение</string>
+  <string name="tab_connect_subtitle">Адрес для контроллера MusicBee Remote</string>
+  <string name="tab_diagnostics">Диагностика</string>
+  <string name="connection_primary_address">Основной адрес</string>
+  <string name="connection_other_addresses">Другие адреса (%1$d)</string>
+  <string name="connection_copy_address">Копировать</string>
+  <string name="connection_address_hint">Используйте этот IP в контроллере MusicBee Remote</string>
+  <string name="connection_port">TCP-порт %1$d</string>
+  <string name="settings_network_title">Сеть</string>
+  <string name="settings_port_label">TCP-порт</string>
+  <string name="settings_port_hint">Используйте тот же порт для MusicBee Remote</string>
+  <string name="settings_service_title">Сервис</string>
+  <string name="settings_start_on_boot">Запускать Bridge при включении устройства</string>
+  <string name="settings_foreground_persistent">Сохранять уведомление сервиса</string>
+  <string name="settings_foreground_explanation">Android требует уведомление службы переднего плана во время работы Bridge</string>
+  <string name="service_section_title">Сервис</string>
+  <string name="service_status_label">Состояние</string>
+  <string name="start_bridge">Запустить Bridge</string>
+  <string name="restart_bridge">Перезапустить Bridge</string>
+  <string name="stop_bridge">Остановить Bridge</string>
+  <string name="connection_status_title">Текущее состояние</string>
+  <string name="listener">Слушатель</string>
+  <string name="client">Клиент</string>
+  <string name="poweramp_availability">Poweramp</string>
+  <string name="playback_status">Воспроизведение</string>
+  <string name="position_sync">Синхронизация позиции</string>
+  <string name="diagnostics_protocol_raw">Исходный протокол</string>
+  <string name="diagnostics_commands">Команды</string>
+  <string name="diagnostics_poweramp">События Poweramp</string>
+  <string name="no_events">Событий пока нет</string>
+  <string name="project_credit_prefix">Poweramp Bridge от </string>
+</resources>

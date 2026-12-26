@@ -1,0 +1,34 @@
+<resources>
+  <string name="app_name">Poweramp Bridge</string>
+  <string name="tab_connect">Verbinden</string>
+  <string name="tab_connect_subtitle">Adres dat de MusicBee Remote-controller moet gebruiken</string>
+  <string name="tab_diagnostics">Diagnose</string>
+  <string name="connection_primary_address">Primair adres</string>
+  <string name="connection_other_addresses">Andere adressen (%1$d)</string>
+  <string name="connection_copy_address">Kopiëren</string>
+  <string name="connection_address_hint">Gebruik dit IP-adres in de MusicBee Remote-controller</string>
+  <string name="connection_port">TCP-poort %1$d</string>
+  <string name="settings_network_title">Netwerk</string>
+  <string name="settings_port_label">TCP-poort</string>
+  <string name="settings_port_hint">Gebruik dezelfde poort voor MusicBee Remote</string>
+  <string name="settings_service_title">Service</string>
+  <string name="settings_start_on_boot">Bridge starten bij het opstarten</string>
+  <string name="settings_foreground_persistent">Servicemelding behouden</string>
+  <string name="settings_foreground_explanation">Android vereist een melding voor de voorgrondservice wanneer Bridge actief is</string>
+  <string name="service_section_title">Service</string>
+  <string name="service_status_label">Status</string>
+  <string name="start_bridge">Bridge starten</string>
+  <string name="restart_bridge">Bridge opnieuw starten</string>
+  <string name="stop_bridge">Bridge stoppen</string>
+  <string name="connection_status_title">Huidige status</string>
+  <string name="listener">Listener</string>
+  <string name="client">Client</string>
+  <string name="poweramp_availability">Poweramp</string>
+  <string name="playback_status">Afspelen</string>
+  <string name="position_sync">Positiesynchronisatie</string>
+  <string name="diagnostics_protocol_raw">Ruw protocol</string>
+  <string name="diagnostics_commands">Opdrachten</string>
+  <string name="diagnostics_poweramp">Poweramp-gebeurtenissen</string>
+  <string name="no_events">Geen gebeurtenissen geregistreerd</string>
+  <string name="project_credit_prefix">Poweramp Bridge door </string>
+</resources>

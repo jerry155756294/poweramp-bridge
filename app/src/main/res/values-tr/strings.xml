@@ -1,0 +1,34 @@
+<resources>
+  <string name="app_name">Poweramp Bridge</string>
+  <string name="tab_connect">Bağlan</string>
+  <string name="tab_connect_subtitle">MusicBee Remote denetleyicisinin kullanacağı adres</string>
+  <string name="tab_diagnostics">Tanılama</string>
+  <string name="connection_primary_address">Birincil adres</string>
+  <string name="connection_other_addresses">Diğer adresler (%1$d)</string>
+  <string name="connection_copy_address">Kopyala</string>
+  <string name="connection_address_hint">Bu IP adresini MusicBee Remote denetleyicisinde kullanın</string>
+  <string name="connection_port">TCP bağlantı noktası %1$d</string>
+  <string name="settings_network_title">Ağ</string>
+  <string name="settings_port_label">TCP bağlantı noktası</string>
+  <string name="settings_port_hint">MusicBee Remote ile bağlanırken aynı bağlantı noktasını kullanın</string>
+  <string name="settings_service_title">Hizmet</string>
+  <string name="settings_start_on_boot">Cihaz açıldığında Bridge'i başlat</string>
+  <string name="settings_foreground_persistent">Hizmet bildirimini koru</string>
+  <string name="settings_foreground_explanation">Android, Bridge çalışırken ön plan hizmeti bildirimi gerektirir</string>
+  <string name="service_section_title">Hizmet</string>
+  <string name="service_status_label">Durum</string>
+  <string name="start_bridge">Bridge'i başlat</string>
+  <string name="restart_bridge">Bridge'i yeniden başlat</string>
+  <string name="stop_bridge">Bridge'i durdur</string>
+  <string name="connection_status_title">Geçerli durum</string>
+  <string name="listener">Dinleyici</string>
+  <string name="client">İstemci</string>
+  <string name="poweramp_availability">Poweramp</string>
+  <string name="playback_status">Oynatma</string>
+  <string name="position_sync">Konum eşitleme</string>
+  <string name="diagnostics_protocol_raw">Ham protokol</string>
+  <string name="diagnostics_commands">Komutlar</string>
+  <string name="diagnostics_poweramp">Poweramp olayları</string>
+  <string name="no_events">Henüz olay kaydedilmedi</string>
+  <string name="project_credit_prefix">Poweramp Bridge, </string>
+</resources>

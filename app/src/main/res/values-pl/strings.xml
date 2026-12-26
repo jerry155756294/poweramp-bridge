@@ -1,0 +1,34 @@
+<resources>
+  <string name="app_name">Poweramp Bridge</string>
+  <string name="tab_connect">Połącz</string>
+  <string name="tab_connect_subtitle">Adres używany przez kontroler MusicBee Remote</string>
+  <string name="tab_diagnostics">Diagnostyka</string>
+  <string name="connection_primary_address">Główny adres</string>
+  <string name="connection_other_addresses">Inne adresy (%1$d)</string>
+  <string name="connection_copy_address">Kopiuj</string>
+  <string name="connection_address_hint">Użyj tego adresu IP w kontrolerze MusicBee Remote</string>
+  <string name="connection_port">Port TCP %1$d</string>
+  <string name="settings_network_title">Sieć</string>
+  <string name="settings_port_label">Port TCP</string>
+  <string name="settings_port_hint">Użyj tego samego portu w MusicBee Remote</string>
+  <string name="settings_service_title">Usługa</string>
+  <string name="settings_start_on_boot">Uruchamiaj Bridge po włączeniu urządzenia</string>
+  <string name="settings_foreground_persistent">Zachowaj powiadomienie usługi</string>
+  <string name="settings_foreground_explanation">Android wymaga powiadomienia usługi działającej na pierwszym planie, gdy Bridge jest uruchomiony</string>
+  <string name="service_section_title">Usługa</string>
+  <string name="service_status_label">Stan</string>
+  <string name="start_bridge">Uruchom Bridge</string>
+  <string name="restart_bridge">Uruchom Bridge ponownie</string>
+  <string name="stop_bridge">Zatrzymaj Bridge</string>
+  <string name="connection_status_title">Bieżący stan</string>
+  <string name="listener">Nasłuch</string>
+  <string name="client">Klient</string>
+  <string name="poweramp_availability">Poweramp</string>
+  <string name="playback_status">Odtwarzanie</string>
+  <string name="position_sync">Synchronizacja pozycji</string>
+  <string name="diagnostics_protocol_raw">Surowy protokół</string>
+  <string name="diagnostics_commands">Polecenia</string>
+  <string name="diagnostics_poweramp">Zdarzenia Poweramp</string>
+  <string name="no_events">Brak zapisanych zdarzeń</string>
+  <string name="project_credit_prefix">Poweramp Bridge autorstwa </string>
+</resources>

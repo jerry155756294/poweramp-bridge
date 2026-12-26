@@ -1,0 +1,34 @@
+<resources>
+  <string name="app_name">Poweramp Bridge</string>
+  <string name="tab_connect">Verbinden</string>
+  <string name="tab_connect_subtitle">Adresse für den MusicBee-Remote-Controller</string>
+  <string name="tab_diagnostics">Diagnose</string>
+  <string name="connection_primary_address">Hauptadresse</string>
+  <string name="connection_other_addresses">Weitere Adressen (%1$d)</string>
+  <string name="connection_copy_address">Kopieren</string>
+  <string name="connection_address_hint">Diese IP im MusicBee Remote Controller verwenden</string>
+  <string name="connection_port">TCP-Port %1$d</string>
+  <string name="settings_network_title">Netzwerk</string>
+  <string name="settings_port_label">TCP-Port</string>
+  <string name="settings_port_hint">Für MusicBee Remote denselben Port verwenden</string>
+  <string name="settings_service_title">Dienst</string>
+  <string name="settings_start_on_boot">Bridge beim Start des Geräts starten</string>
+  <string name="settings_foreground_persistent">Dienstbenachrichtigung behalten</string>
+  <string name="settings_foreground_explanation">Android benötigt eine Benachrichtigung für den Vordergrunddienst, solange Bridge läuft</string>
+  <string name="service_section_title">Dienst</string>
+  <string name="service_status_label">Status</string>
+  <string name="start_bridge">Bridge starten</string>
+  <string name="restart_bridge">Bridge neu starten</string>
+  <string name="stop_bridge">Bridge stoppen</string>
+  <string name="connection_status_title">Aktueller Status</string>
+  <string name="listener">Listener</string>
+  <string name="client">Client</string>
+  <string name="poweramp_availability">Poweramp</string>
+  <string name="playback_status">Wiedergabe</string>
+  <string name="position_sync">Positionssynchronisierung</string>
+  <string name="diagnostics_protocol_raw">Rohprotokoll</string>
+  <string name="diagnostics_commands">Befehle</string>
+  <string name="diagnostics_poweramp">Poweramp-Ereignisse</string>
+  <string name="no_events">Keine Ereignisse aufgezeichnet</string>
+  <string name="project_credit_prefix">Poweramp Bridge von </string>
+</resources>

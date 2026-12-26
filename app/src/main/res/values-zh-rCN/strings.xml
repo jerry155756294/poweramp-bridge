@@ -47,6 +47,7 @@
   <string name="settings_start_explanation">两个选项彼此独立：一个跟随 app，另一个跟随设备</string>
   <string name="settings_foreground_persistent">保留前台服务通知</string>
   <string name="settings_foreground_explanation">Bridge 运行时，Android 要求前台服务显示通知</string>
+  <string name="project_credit_prefix">Poweramp Bridge by </string>
   <string name="settings_minimal_diagnostics">极简通知模式</string>
   <string name="settings_advanced_diagnostics">高级诊断</string>
   <string name="settings_advanced_on">诊断页会显示原始协议分类和握手详情。</string>
@@ -79,7 +80,7 @@
   <string name="access_requested">检查中</string>
   <string name="access_requested_summary">已发送访问请求，Bridge 正在检查 Poweramp。</string>
   <string name="access_failed">不可用</string>
-  <string name="access_failed_summary">Poweramp 尚未提供数据库访问权限。请打开 Poweramp 后重试。</string>
+  <string name="access_failed_summary">Poweramp 尚未提供数据库访问权限，请打开 Poweramp 后重试</string>
   <string name="access_waiting">等待中</string>
   <string name="access_waiting_summary">之前的请求正在等待 Poweramp 响应。</string>
   <string name="access_not_requested">尚未请求</string>
@@ -96,7 +97,7 @@
   <string name="diagnostics_protocol_raw">原始协议事件</string>
   <string name="diagnostics_commands">命令</string>
   <string name="diagnostics_poweramp">Poweramp 事件</string>
-  <string name="no_events">尚未记录事件。</string>
+  <string name="no_events">尚未记录事件</string>
   <string name="event_listener_started">监听器已启动。</string>
   <string name="event_listener_stopped">监听器已停止。</string>
   <string name="event_socket_accepted">主端已连接。</string>

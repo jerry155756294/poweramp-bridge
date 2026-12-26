@@ -53,6 +53,7 @@
   <string name="settings_start_explanation">These options are independent: one follows the app, the other follows the device</string>
   <string name="settings_foreground_persistent">Keep the foreground-service notification</string>
   <string name="settings_foreground_explanation">Android requires a foreground service to show a notification while Bridge is running</string>
+  <string name="project_credit_prefix">Poweramp Bridge by </string>
   <string name="settings_minimal_diagnostics">Minimal notification mode</string>
   <string name="settings_advanced_diagnostics">Advanced diagnostics</string>
   <string name="settings_advanced_on">Raw protocol categories and handshake details are shown in Diagnostics.</string>
@@ -115,7 +116,7 @@
   <string name="diagnostics_protocol_raw">Raw protocol events</string>
   <string name="diagnostics_commands">Commands</string>
   <string name="diagnostics_poweramp">Poweramp events</string>
-  <string name="no_events">No events recorded yet.</string>
+  <string name="no_events">No events recorded yet</string>
   <string name="event_listener_started">The listener started.</string>
   <string name="event_listener_stopped">The listener stopped.</string>
   <string name="event_socket_accepted">A controller connected.</string>

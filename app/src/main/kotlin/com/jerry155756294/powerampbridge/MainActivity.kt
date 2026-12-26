@@ -254,7 +254,11 @@ private fun ConnectTab(
         SettingSwitch(stringResource(R.string.settings_foreground_persistent), settings.foregroundPersistent) {
           scope.launch { repository.updateForegroundPersistent(it) }
         }
-        MochiText(stringResource(R.string.settings_foreground_explanation), style = MochiTheme.textStyles.footnote)
+        MochiText(
+          stringResource(R.string.settings_foreground_explanation),
+          modifier = Modifier.padding(horizontal = 16.dp, top = 4.dp, bottom = 14.dp),
+          style = MochiTheme.textStyles.footnote
+        )
       }
     }
 
@@ -276,21 +280,21 @@ private fun DiagnosticsTab(uiState: BridgeUiState) {
   ) {
     mochiListSection("protocol", header = protocolTitle) {
       if (uiState.recentProtocolEvents.isEmpty()) {
-        row { MochiText(noEvents) }
+        row { MochiText(noEvents, modifier = Modifier.padding(horizontal = 16.dp)) }
       } else {
         rows(uiState.recentProtocolEvents) { entry -> EventRow(entry) }
       }
     }
     mochiListSection("commands", header = commandsTitle) {
       if (uiState.recentCommands.isEmpty()) {
-        row { MochiText(noEvents) }
+        row { MochiText(noEvents, modifier = Modifier.padding(horizontal = 16.dp)) }
       } else {
         rows(uiState.recentCommands) { entry -> EventRow(entry) }
       }
     }
     mochiListSection("poweramp", header = powerampTitle) {
       if (uiState.recentPowerampEvents.isEmpty()) {
-        row { MochiText(noEvents) }
+        row { MochiText(noEvents, modifier = Modifier.padding(horizontal = 16.dp)) }
       } else {
         rows(uiState.recentPowerampEvents) { entry -> EventRow(entry) }
       }
@@ -436,7 +440,7 @@ private fun ProjectCredit() {
     verticalAlignment = Alignment.CenterVertically
   ) {
     MochiText(
-      "Poweramp Bridge by ",
+      stringResource(R.string.project_credit_prefix),
       style = MochiTheme.textStyles.footnote,
       color = MochiTheme.colorScheme.onSurfaceVariant
     )

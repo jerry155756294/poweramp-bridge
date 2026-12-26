@@ -47,6 +47,7 @@
   <string name="settings_start_explanation">2 つの設定は独立しており、1 つはアプリ、もう 1 つは端末に従います</string>
   <string name="settings_foreground_persistent">フォアグラウンド通知を保持</string>
   <string name="settings_foreground_explanation">Bridge の実行中、Android はフォアグラウンドサービス通知を必要とします</string>
+  <string name="project_credit_prefix">Poweramp Bridge by </string>
   <string name="settings_minimal_diagnostics">簡易通知モード</string>
   <string name="settings_advanced_diagnostics">詳細診断</string>
   <string name="settings_advanced_on">診断画面にプロトコル分類とハンドシェイクの詳細を表示します。</string>
@@ -96,7 +97,7 @@
   <string name="diagnostics_protocol_raw">Raw プロトコルイベント</string>
   <string name="diagnostics_commands">コマンド</string>
   <string name="diagnostics_poweramp">Poweramp イベント</string>
-  <string name="no_events">記録されたイベントはありません。</string>
+  <string name="no_events">記録されたイベントはありません</string>
   <string name="event_listener_started">リスナーを開始しました。</string>
   <string name="event_listener_stopped">リスナーを停止しました。</string>
   <string name="event_socket_accepted">コントローラーが接続しました。</string>

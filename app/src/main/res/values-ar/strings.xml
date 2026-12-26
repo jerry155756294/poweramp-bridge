@@ -1,0 +1,34 @@
+<resources>
+  <string name="app_name">Poweramp Bridge</string>
+  <string name="tab_connect">اتصال</string>
+  <string name="tab_connect_subtitle">العنوان الذي يجب أن يستخدمه متحكم MusicBee Remote</string>
+  <string name="tab_diagnostics">التشخيص</string>
+  <string name="connection_primary_address">العنوان الأساسي</string>
+  <string name="connection_other_addresses">عناوين أخرى (%1$d)</string>
+  <string name="connection_copy_address">نسخ</string>
+  <string name="connection_address_hint">استخدم عنوان IP هذا في متحكم MusicBee Remote</string>
+  <string name="connection_port">منفذ TCP ‏%1$d</string>
+  <string name="settings_network_title">الشبكة</string>
+  <string name="settings_port_label">منفذ TCP</string>
+  <string name="settings_port_hint">استخدم المنفذ نفسه للاتصال من MusicBee Remote</string>
+  <string name="settings_service_title">الخدمة</string>
+  <string name="settings_start_on_boot">تشغيل Bridge عند بدء تشغيل الجهاز</string>
+  <string name="settings_foreground_persistent">الاحتفاظ بإشعار الخدمة</string>
+  <string name="settings_foreground_explanation">يتطلب Android إشعار خدمة في المقدمة أثناء تشغيل Bridge</string>
+  <string name="service_section_title">الخدمة</string>
+  <string name="service_status_label">الحالة</string>
+  <string name="start_bridge">تشغيل Bridge</string>
+  <string name="restart_bridge">إعادة تشغيل Bridge</string>
+  <string name="stop_bridge">إيقاف Bridge</string>
+  <string name="connection_status_title">الحالة الحالية</string>
+  <string name="listener">المستمع</string>
+  <string name="client">العميل</string>
+  <string name="poweramp_availability">Poweramp</string>
+  <string name="playback_status">التشغيل</string>
+  <string name="position_sync">مزامنة الموضع</string>
+  <string name="diagnostics_protocol_raw">البروتوكول الخام</string>
+  <string name="diagnostics_commands">الأوامر</string>
+  <string name="diagnostics_poweramp">أحداث Poweramp</string>
+  <string name="no_events">لم يتم تسجيل أي أحداث</string>
+  <string name="project_credit_prefix">Poweramp Bridge بواسطة </string>
+</resources>
