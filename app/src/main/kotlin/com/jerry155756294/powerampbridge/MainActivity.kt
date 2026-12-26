@@ -53,6 +53,7 @@ import ui.feice.mochi.basic.MochiSwitch
 import ui.feice.mochi.basic.MochiTabItem
 import ui.feice.mochi.basic.MochiTextField
 import ui.feice.mochi.basic.Text as MochiText
+import ui.feice.mochi.icons.MochiLucideIcon
 import ui.feice.mochi.list.MochiListCard
 import ui.feice.mochi.list.MochiListRow
 import ui.feice.mochi.list.MochiListSection
@@ -104,8 +105,12 @@ private fun BridgeApp(
   val uiState by state.collectAsStateWithLifecycle()
   val settings by settingsRepository.settings.collectAsStateWithLifecycle(initialValue = BridgeSettings())
   val tabs = persistentListOf(
-    MochiTabItem(stringResource(R.string.tab_connect)) { },
-    MochiTabItem(stringResource(R.string.tab_diagnostics)) { }
+    MochiTabItem(stringResource(R.string.tab_connect)) { tint ->
+      MochiLucideIcon("link", tint = tint)
+    },
+    MochiTabItem(stringResource(R.string.tab_diagnostics)) { tint ->
+      MochiLucideIcon("scan", tint = tint)
+    }
   )
 
   MochiTabScaffold(
