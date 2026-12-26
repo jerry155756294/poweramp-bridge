@@ -24,7 +24,7 @@ The app reimplements and stays compatible with the [MusicBee Remote](https://git
 4. Enter the displayed IP address and TCP port in the MusicBee Remote controller
 5. Grant Poweramp data access when prompted and keep the foreground-service notification enabled
 
-The receiver and sender must be able to reach each other over the same LAN or a reachable Tailscale network. Screen-off operation may require unrestricted battery use, background activity, or auto-launch permissions on some devices.
+The receiver and sender must be able to reach each other over the same LAN or through a reachable network tunneling service. Screen-off operation may require unrestricted battery use, background activity, or auto-launch permissions on some devices.
 
 ## Development
 
