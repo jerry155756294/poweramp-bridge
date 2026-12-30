@@ -12,7 +12,6 @@ Poweramp Bridge receives MusicBee Remote TCP/JSON commands and forwards them to 
 - Lyrics, album covers, queues, playlists, library browsing, and radio-station discovery
 - TCP connections and multicast discovery compatible with MusicBee Remote
 - Connection status, diagnostics, and protocol/Poweramp event logs
-- Foreground service for continued operation, subject to Android background restrictions
 
 ## Getting Started
 
